@@ -7,3 +7,11 @@ allowBuilds:
   esbuild: true
   sharp: false
   unrs-resolver: false
+
+# Security audit floors (Dec 2026). Sentry 10's build plugin pins glob ^13 and an
+# older webpack toolchain; Sentry 11 moves these forward and these can then go.
+overrides:
+  "@sentry/bundler-plugins>glob": "^14.0.6"
+  fast-uri: "^3.1.9"
+  source-map-js: "^1.2.2"
+  terser: "^5.51.3"
